@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tanmayy - Cinematic Video Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- IMMERSIVE STUDIO THEME --- */
+        :root {
+            --bg-dark: #0A0A0F; /* Near-black with a hint of blue */
+            --bg-glass: rgba(16, 18, 27, 0.5);
+            --text-light: #e0e0e6;
+            --text-secondary: #8b8b9a;
+            --border-color: rgba(67, 76, 114, 0.2);
+            --accent-primary: #4A90E2; /* Bright Cornflower Blue */
+            --accent-secondary: #9013FE; /* Vibrant Purple */
+            --accent-glow: rgba(74, 144, 226, 0.5);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        
+        #studio-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+
+        /* --- Hero Section --- */
+        #hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at center, transparent 30%, var(--bg-dark) 95%);
+        }
+
+        /* --- Glassmorphism Effect for all sections --- */
+        .glass-section {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- General Styling & Animations --- */
+        .accent-gradient-text {
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+        .cta-button {
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 35px var(--accent-glow);
+        }
+        
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Video Modal Styles */
+        #video-modal {
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="studio-bg"></canvas>
+
+    <!-- Header / Navigation -->
+    <header class="glass-section sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold tracking-wider text-white">tanmayy</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="text-gray-300 hover:text-white transition">Services</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-white transition">Portfolio</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="flex items-center justify-center text-center text-white">
+            <div class="hero-overlay"></div>
+            <div class="relative z-10 p-6">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight reveal accent-gradient-text">tanmayy &mdash; Frame by frame creating impact.</h1>
+                <p class="text-xl md:text-2xl text-text-secondary mb-8 max-w-3xl mx-auto reveal" style="transition-delay: 0.2s;">Transforming raw footage into compelling narratives that captivate and inspire.</p>
+                <a href="#portfolio" class="cta-button text-white font-semibold py-3 px-8 rounded-full text-lg reveal" style="transition-delay: 0.4s;">View My Work</a>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6 space-y-10 md:space-y-16">
+            <!-- Services Section -->
+            <section id="services" class="py-16 md:py-24 glass-section rounded-2xl">
+                <div class="text-center">
+                    <div class="reveal">
+                        <h2 class="text-4xl font-bold mb-4">What I Do</h2>
+                        <p class="text-lg text-text-secondary mb-12 max-w-2xl mx-auto">From initial cut to final polish, I offer a complete suite of post-production services.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 px-8">
+                        <div class="reveal"><h3 class="text-2xl font-semibold mb-2">Video Editing</h3><p class="text-text-secondary">Crafting a cohesive and engaging story.</p></div>
+                        <div class="reveal" style="transition-delay: 0.1s;"><h3 class="text-2xl font-semibold mb-2">Color Grading</h3><p class="text-text-secondary">Enhancing the mood and tone of your footage.</p></div>
+                        <div class="reveal" style="transition-delay: 0.2s;"><h3 class="text-2xl font-semibold mb-2">Motion Graphics</h3><p class="text-text-secondary">Adding dynamic titles and animations.</p></div>
+                        <div class="reveal" style="transition-delay: 0.3s;"><h3 class="text-2xl font-semibold mb-2">Sound Design</h3><p class="text-text-secondary">Creating a rich, immersive auditory experience.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Section -->
+            <section id="portfolio" class="py-16 md:py-24 glass-section rounded-2xl">
+                <div class="text-center">
+                    <div class="reveal">
+                        <h2 class="text-4xl font-bold mb-4">Featured Work</h2>
+                        <p class="text-lg text-text-secondary mb-12 max-w-2xl mx-auto">A collection of projects that showcase my passion for visual storytelling.</p>
+                    </div>
+                    <div id="video-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-8">
+                        <!-- Portfolio items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-16 md:py-24 glass-section rounded-2xl">
+                <div class="max-w-3xl text-center mx-auto">
+                    <div class="reveal">
+                        <h2 class="text-5xl font-bold mb-4">Let's Create Together.</h2>
+                        <p class="text-lg text-text-secondary mb-12">Have a project in mind? Reach out via email or Instagram.</p>
+                        <div class="flex justify-center items-center space-x-8">
+                             <a href="mailto:bala31705@gmail.com" class="cta-button text-white font-semibold py-3 px-8 rounded-full text-lg">Email Me</a>
+                            <a href="https://www.instagram.com/bala_t31" target="_blank" rel="noopener noreferrer" class="cta-button text-white font-semibold py-3 px-8 rounded-full text-lg">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 md:mt-32 border-t border-border-color py-8">
+        <div class="container mx-auto px-6 text-center text-text-secondary">
+            <p>&copy; 2024 tanmayy. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Video Modal REMOVED -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- IMMERSIVE STUDIO BACKGROUND ANIMATION ---
+    const canvas = document.getElementById('studio-bg');
+    const ctx = canvas.getContext('2d');
+    let elements = [];
+    let time = 0;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        elements = [];
+        
+        // Add timeline
+        elements.push(new Timeline(canvas.height * 0.9, canvas.width));
+        
+        // Add color wheels
+        elements.push(new ColorWheel(canvas.width * 0.85, canvas.height * 0.2, Math.min(canvas.width, canvas.height) * 0.08));
+        elements.push(new ColorWheel(canvas.width * 0.15, canvas.height * 0.6, Math.min(canvas.width, canvas.height) * 0.05));
+
+        // Add waveforms
+        elements.push(new Waveform(canvas.width * 0.5, canvas.height * 0.7, canvas.width * 0.4, 50));
+        elements.push(new Waveform(canvas.width * 0.2, canvas.height * 0.3, canvas.width * 0.3, 30));
+    }
+
+    class Timeline {
+        constructor(y, width) {
+            this.y = y;
+            this.width = width;
+            this.playheadX = Math.random() * width;
+        }
+        update(time) {
+            this.playheadX = (this.playheadX + 0.5) % this.width;
+        }
+        draw(ctx) {
+            ctx.strokeStyle = 'rgba(74, 144, 226, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, this.y);
+            ctx.lineTo(this.width, this.y);
+            ctx.stroke();
+
+            for (let i = 0; i < this.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, this.y - 10);
+                ctx.lineTo(i, this.y + 10);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = 'rgba(144, 19, 254, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(this.playheadX, this.y - 20);
+            ctx.lineTo(this.playheadX, this.y + 20);
+            ctx.stroke();
+        }
+    }
+
+    class ColorWheel {
+        constructor(x, y, radius) {
+            this.x = x; this.y = y; this.radius = radius;
+            this.angle = Math.random() * Math.PI * 2;
+        }
+        update(time) {
+            this.angle += 0.001;
+        }
+        draw(ctx) {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.angle);
+            ctx.lineWidth = 4;
+            ctx.globalCompositeOperation = 'lighter';
+            
+            const offset = this.radius * 0.5;
+            // Red
+            ctx.strokeStyle = 'rgba(255, 0, 80, 0.5)';
+            ctx.beginPath();
+            ctx.arc(0, -offset, this.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            // Green
+            ctx.strokeStyle = 'rgba(0, 255, 120, 0.5)';
+            ctx.beginPath();
+            ctx.arc(-offset * Math.sqrt(3) / 2, offset/2, this.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            // Blue
+            ctx.strokeStyle = 'rgba(0, 124, 240, 0.5)';
+            ctx.beginPath();
+            ctx.arc(offset * Math.sqrt(3) / 2, offset/2, this.radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.restore();
+        }
+    }
+    
+    class Waveform {
+        constructor(x, y, width, amplitude) {
+            this.x = x; this.y = y; this.width = width; this.amplitude = amplitude;
+        }
+        update(time) { /* Static for now */ }
+        draw(ctx) {
+            ctx.strokeStyle = 'rgba(74, 144, 226, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(this.x, this.y);
+            for (let i = 0; i < this.width; i++) {
+                const angle = (i / this.width) * Math.PI * 4 + time * 2;
+                const noise = (Math.sin(i * 0.1 + time * 3) + 1) / 2;
+                const yOffset = Math.sin(angle) * this.amplitude * noise;
+                ctx.lineTo(this.x + i, this.y + yOffset);
+            }
+            ctx.stroke();
+        }
+    }
+
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        time += 0.01;
+        elements.forEach(el => {
+            el.update(time);
+            el.draw(ctx);
+        });
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animate();
+
+    // --- Scroll Reveal Animation ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    
+    // --- Video Portfolio & In-line Playback ---
+    const videoLinks = ['RWtooKKivx0','mFDjQ9cvI_0','frTcAqrUNUo','1HjQxMe1inA','FuY5hekDa3Q'];
+    const gallery = document.getElementById('video-gallery');
+
+    function createPortfolio() {
+        if (!gallery) return;
+        gallery.innerHTML = '';
+        videoLinks.forEach((videoId, index) => {
+            const thumbContainer = document.createElement('div');
+            thumbContainer.className = 'glass-section aspect-[9/16] rounded-xl overflow-hidden cursor-pointer reveal';
+            thumbContainer.style.transitionDelay = `${index * 0.1}s`;
+            thumbContainer.dataset.videoId = videoId;
+            
+            thumbContainer.innerHTML = `
+                <div class="relative w-full h-full">
+                    <img src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" class="w-full h-full object-cover" alt="Video thumbnail">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                    </div>
+                </div>`;
+            
+            gallery.appendChild(thumbContainer);
+            observer.observe(thumbContainer);
+        });
+    }
+
+    if (gallery) {
+        gallery.addEventListener('click', (e) => {
+            const clickedContainer = e.target.closest('.glass-section[data-video-id]');
+            if (!clickedContainer) return;
+
+            const videoId = clickedContainer.dataset.videoId;
+            const isPlaying = clickedContainer.classList.contains('is-playing');
+
+            // Find and stop any other playing video
+            const currentlyPlayingContainer = gallery.querySelector('.is-playing');
+            if (currentlyPlayingContainer && currentlyPlayingContainer !== clickedContainer) {
+                const playingVideoId = currentlyPlayingContainer.dataset.videoId;
+                currentlyPlayingContainer.classList.remove('is-playing');
+                currentlyPlayingContainer.innerHTML = `
+                    <div class="relative w-full h-full">
+                        <img src="https://i.ytimg.com/vi/${playingVideoId}/hqdefault.jpg" class="w-full h-full object-cover" alt="Video thumbnail">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                        </div>
+                    </div>`;
+            }
+
+            // If the clicked video is already playing, stop it. Otherwise, play it.
+            if (isPlaying) {
+                 clickedContainer.classList.remove('is-playing');
+                 clickedContainer.innerHTML = `
+                    <div class="relative w-full h-full">
+                        <img src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" class="w-full h-full object-cover" alt="Video thumbnail">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                            <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                        </div>
+                    </div>`;
+            } else {
+                clickedContainer.classList.add('is-playing');
+                clickedContainer.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+        });
+    }
+
+    createPortfolio();
+});
+</script>
+
+</body>
+</html>
+
